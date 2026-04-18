@@ -18,6 +18,7 @@ class _ColorSamplerEnhancedPageState extends State<ColorSamplerEnhancedPage> wit
   final ImagePicker _picker = ImagePicker();
   final GlobalKey _historyButtonKey = GlobalKey();
   final GlobalKey _imageContainerKey = GlobalKey();
+  final GlobalKey<ScaffoldMessengerState> _scaffoldMessengerKey = GlobalKey<ScaffoldMessengerState>();
   
   Uint8List? _imageBytes;
   int? _imageWidth;
@@ -89,8 +90,8 @@ class _ColorSamplerEnhancedPageState extends State<ColorSamplerEnhancedPage> wit
         _tapPixel = null;
         _loading = false;
       });
-      ScaffoldMessenger.of(context).clearSnackBars();
-      ScaffoldMessenger.of(context).showSnackBar(
+      _scaffoldMessengerKey.currentState?.clearSnackBars();
+      _scaffoldMessengerKey.currentState?.showSnackBar(
         const SnackBar(content: Text('解析图片失败，请更换图片后重试')),
       );
     }
@@ -192,8 +193,8 @@ class _ColorSamplerEnhancedPageState extends State<ColorSamplerEnhancedPage> wit
         }
       });
     } else {
-      ScaffoldMessenger.of(context).clearSnackBars();
-      ScaffoldMessenger.of(context).showSnackBar(
+      _scaffoldMessengerKey.currentState?.clearSnackBars();
+      _scaffoldMessengerKey.currentState?.showSnackBar(
         const SnackBar(
           content: Text('该颜色已存在于历史中'),
           duration: Duration(seconds: 1),
@@ -521,8 +522,8 @@ class _ColorSamplerEnhancedPageState extends State<ColorSamplerEnhancedPage> wit
 
   void _copyToClipboard(String text, String label) {
     Clipboard.setData(ClipboardData(text: text));
-    ScaffoldMessenger.of(context).clearSnackBars();
-    ScaffoldMessenger.of(context).showSnackBar(
+    _scaffoldMessengerKey.currentState?.clearSnackBars();
+    _scaffoldMessengerKey.currentState?.showSnackBar(
       SnackBar(content: Text('已复制 $label: $text')),
     );
   }
@@ -531,14 +532,8 @@ class _ColorSamplerEnhancedPageState extends State<ColorSamplerEnhancedPage> wit
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     
-    return PopScope(
-      canPop: false,
-      onPopInvoked: (didPop) {
-        if (!didPop) {
-          ScaffoldMessenger.maybeOf(context)?.clearSnackBars();
-          Navigator.of(context).pop();
-        }
-      },
+    return ScaffoldMessenger(
+      key: _scaffoldMessengerKey,
       child: Scaffold(
       appBar: AppBar(
         title: const Text('颜色取样器（增强版）'),
