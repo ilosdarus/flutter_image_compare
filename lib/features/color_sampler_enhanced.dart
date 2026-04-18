@@ -731,18 +731,27 @@ class _ColorSamplerEnhancedPageState extends State<ColorSamplerEnhancedPage> wit
                             Material(
                               color: theme.colorScheme.primaryContainer,
                               borderRadius: BorderRadius.circular(8),
-                              child: InkWell(
-                                onTap: () => _adjustPixel(0, -1),
-                                onLongPress: () {},
-                                onLongPressStart: (_) => _startContinuousMove(0, -1),
-                                onLongPressEnd: (_) => _stopContinuousMove(),
-                                borderRadius: BorderRadius.circular(8),
-                                child: Container(
-                                  width: 40,
-                                  height: 40,
-                                  alignment: Alignment.center,
-                                  child: const Icon(Icons.arrow_upward, size: 20),
-                                ),
+                              child: Stack(
+                                children: [
+                                  Positioned.fill(
+                                    child: InkWell(
+                                      borderRadius: BorderRadius.circular(8),
+                                      onTap: () {},
+                                    ),
+                                  ),
+                                  GestureDetector(
+                                    behavior: HitTestBehavior.translucent,
+                                    onTap: () => _adjustPixel(0, -1),
+                                    onLongPressStart: (_) => _startContinuousMove(0, -1),
+                                    onLongPressEnd: (_) => _stopContinuousMove(),
+                                    child: Container(
+                                      width: 40,
+                                      height: 40,
+                                      alignment: Alignment.center,
+                                      child: const Icon(Icons.arrow_upward, size: 20),
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
                             const SizedBox(height: 4),
@@ -751,34 +760,54 @@ class _ColorSamplerEnhancedPageState extends State<ColorSamplerEnhancedPage> wit
                                 Material(
                                   color: theme.colorScheme.primaryContainer,
                                   borderRadius: BorderRadius.circular(8),
-                                  child: InkWell(
-                                    onTap: () => _adjustPixel(-1, 0),
-                                    onLongPressStart: (_) => _startContinuousMove(-1, 0),
-                                    onLongPressEnd: (_) => _stopContinuousMove(),
-                                    borderRadius: BorderRadius.circular(8),
-                                    child: Container(
-                                      width: 40,
-                                      height: 40,
-                                      alignment: Alignment.center,
-                                      child: const Icon(Icons.arrow_back, size: 20),
-                                    ),
+                                  child: Stack(
+                                    children: [
+                                      Positioned.fill(
+                                        child: InkWell(
+                                          borderRadius: BorderRadius.circular(8),
+                                          onTap: () {},
+                                        ),
+                                      ),
+                                      GestureDetector(
+                                        behavior: HitTestBehavior.translucent,
+                                        onTap: () => _adjustPixel(-1, 0),
+                                        onLongPressStart: (_) => _startContinuousMove(-1, 0),
+                                        onLongPressEnd: (_) => _stopContinuousMove(),
+                                        child: Container(
+                                          width: 40,
+                                          height: 40,
+                                          alignment: Alignment.center,
+                                          child: const Icon(Icons.arrow_back, size: 20),
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ),
                                 const SizedBox(width: 4),
                                 Material(
                                   color: theme.colorScheme.primaryContainer,
                                   borderRadius: BorderRadius.circular(8),
-                                  child: InkWell(
-                                    onTap: () => _adjustPixel(1, 0),
-                                    onLongPressStart: (_) => _startContinuousMove(1, 0),
-                                    onLongPressEnd: (_) => _stopContinuousMove(),
-                                    borderRadius: BorderRadius.circular(8),
-                                    child: Container(
-                                      width: 40,
-                                      height: 40,
-                                      alignment: Alignment.center,
-                                      child: const Icon(Icons.arrow_forward, size: 20),
-                                    ),
+                                  child: Stack(
+                                    children: [
+                                      Positioned.fill(
+                                        child: InkWell(
+                                          borderRadius: BorderRadius.circular(8),
+                                          onTap: () {},
+                                        ),
+                                      ),
+                                      GestureDetector(
+                                        behavior: HitTestBehavior.translucent,
+                                        onTap: () => _adjustPixel(1, 0),
+                                        onLongPressStart: (_) => _startContinuousMove(1, 0),
+                                        onLongPressEnd: (_) => _stopContinuousMove(),
+                                        child: Container(
+                                          width: 40,
+                                          height: 40,
+                                          alignment: Alignment.center,
+                                          child: const Icon(Icons.arrow_forward, size: 20),
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ),
                               ],
@@ -787,17 +816,27 @@ class _ColorSamplerEnhancedPageState extends State<ColorSamplerEnhancedPage> wit
                             Material(
                               color: theme.colorScheme.primaryContainer,
                               borderRadius: BorderRadius.circular(8),
-                              child: InkWell(
-                                onTap: () => _adjustPixel(0, 1),
-                                onLongPressStart: (_) => _startContinuousMove(0, 1),
-                                onLongPressEnd: (_) => _stopContinuousMove(),
-                                borderRadius: BorderRadius.circular(8),
-                                child: Container(
-                                  width: 40,
-                                  height: 40,
-                                  alignment: Alignment.center,
-                                  child: const Icon(Icons.arrow_downward, size: 20),
-                                ),
+                              child: Stack(
+                                children: [
+                                  Positioned.fill(
+                                    child: InkWell(
+                                      borderRadius: BorderRadius.circular(8),
+                                      onTap: () {},
+                                    ),
+                                  ),
+                                  GestureDetector(
+                                    behavior: HitTestBehavior.translucent,
+                                    onTap: () => _adjustPixel(0, 1),
+                                    onLongPressStart: (_) => _startContinuousMove(0, 1),
+                                    onLongPressEnd: (_) => _stopContinuousMove(),
+                                    child: Container(
+                                      width: 40,
+                                      height: 40,
+                                      alignment: Alignment.center,
+                                      child: const Icon(Icons.arrow_downward, size: 20),
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
                             const SizedBox(height: 8),
