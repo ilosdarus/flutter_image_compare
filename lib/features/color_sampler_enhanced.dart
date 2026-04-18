@@ -532,9 +532,11 @@ class _ColorSamplerEnhancedPageState extends State<ColorSamplerEnhancedPage> wit
     final theme = Theme.of(context);
     
     return PopScope(
+      canPop: false,
       onPopInvoked: (didPop) {
-        if (didPop) {
+        if (!didPop) {
           ScaffoldMessenger.maybeOf(context)?.clearSnackBars();
+          Navigator.of(context).pop();
         }
       },
       child: Scaffold(
