@@ -89,6 +89,7 @@ class _ColorSamplerEnhancedPageState extends State<ColorSamplerEnhancedPage> wit
         _tapPixel = null;
         _loading = false;
       });
+      ScaffoldMessenger.of(context).clearSnackBars();
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('解析图片失败，请更换图片后重试')),
       );
@@ -191,6 +192,7 @@ class _ColorSamplerEnhancedPageState extends State<ColorSamplerEnhancedPage> wit
         }
       });
     } else {
+      ScaffoldMessenger.of(context).clearSnackBars();
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('该颜色已存在于历史中'),
@@ -448,6 +450,8 @@ class _ColorSamplerEnhancedPageState extends State<ColorSamplerEnhancedPage> wit
     _flyAnimationController?.dispose();
     _flyOverlay?.remove();
     _sheetController.dispose();
+    // 清除当前显示的 SnackBar
+    ScaffoldMessenger.maybeOf(context)?.clearSnackBars();
     super.dispose();
   }
 
@@ -519,6 +523,7 @@ class _ColorSamplerEnhancedPageState extends State<ColorSamplerEnhancedPage> wit
 
   void _copyToClipboard(String text, String label) {
     Clipboard.setData(ClipboardData(text: text));
+    ScaffoldMessenger.of(context).clearSnackBars();
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text('已复制 $label: $text')),
     );
@@ -532,16 +537,17 @@ class _ColorSamplerEnhancedPageState extends State<ColorSamplerEnhancedPage> wit
       appBar: AppBar(
         title: const Text('颜色取样器（增强版）'),
         actions: [
-          if (_colorHistory.isNotEmpty)
-            IconButton(
-              key: _historyButtonKey,
-              icon: Badge(
-                label: Text('${_colorHistory.length}'),
-                child: const Icon(Icons.palette),
-              ),
-              tooltip: '颜色历史',
-              onPressed: _showColorHistory,
-            ),
+          IconButton(
+            key: _historyButtonKey,
+            icon: _colorHistory.isNotEmpty
+                ? Badge(
+                    label: Text('${_colorHistory.length}'),
+                    child: const Icon(Icons.palette),
+                  )
+                : const Icon(Icons.palette),
+            tooltip: '颜色历史',
+            onPressed: _colorHistory.isNotEmpty ? _showColorHistory : null,
+          ),
           IconButton(
             icon: const Icon(Icons.add_photo_alternate),
             tooltip: '选择图片',
@@ -722,68 +728,76 @@ class _ColorSamplerEnhancedPageState extends State<ColorSamplerEnhancedPage> wit
                           children: [
                             const Text('精准微调', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
                             const SizedBox(height: 8),
-                            GestureDetector(
-                              onTap: () => _adjustPixel(0, -1),
-                              onLongPress: () {},
-                              onLongPressStart: (_) => _startContinuousMove(0, -1),
-                              onLongPressEnd: (_) => _stopContinuousMove(),
-                              child: Container(
-                                width: 40,
-                                height: 40,
-                                decoration: BoxDecoration(
-                                  color: theme.colorScheme.primaryContainer,
-                                  borderRadius: BorderRadius.circular(8),
+                            Material(
+                              color: theme.colorScheme.primaryContainer,
+                              borderRadius: BorderRadius.circular(8),
+                              child: InkWell(
+                                onTap: () => _adjustPixel(0, -1),
+                                onLongPress: () {},
+                                onLongPressStart: (_) => _startContinuousMove(0, -1),
+                                onLongPressEnd: (_) => _stopContinuousMove(),
+                                borderRadius: BorderRadius.circular(8),
+                                child: Container(
+                                  width: 40,
+                                  height: 40,
+                                  alignment: Alignment.center,
+                                  child: const Icon(Icons.arrow_upward, size: 20),
                                 ),
-                                child: const Icon(Icons.arrow_upward, size: 20),
                               ),
                             ),
                             const SizedBox(height: 4),
                             Row(
                               children: [
-                                GestureDetector(
-                                  onTap: () => _adjustPixel(-1, 0),
-                                  onLongPressStart: (_) => _startContinuousMove(-1, 0),
-                                  onLongPressEnd: (_) => _stopContinuousMove(),
-                                  child: Container(
-                                    width: 40,
-                                    height: 40,
-                                    decoration: BoxDecoration(
-                                      color: theme.colorScheme.primaryContainer,
-                                      borderRadius: BorderRadius.circular(8),
+                                Material(
+                                  color: theme.colorScheme.primaryContainer,
+                                  borderRadius: BorderRadius.circular(8),
+                                  child: InkWell(
+                                    onTap: () => _adjustPixel(-1, 0),
+                                    onLongPressStart: (_) => _startContinuousMove(-1, 0),
+                                    onLongPressEnd: (_) => _stopContinuousMove(),
+                                    borderRadius: BorderRadius.circular(8),
+                                    child: Container(
+                                      width: 40,
+                                      height: 40,
+                                      alignment: Alignment.center,
+                                      child: const Icon(Icons.arrow_back, size: 20),
                                     ),
-                                    child: const Icon(Icons.arrow_back, size: 20),
                                   ),
                                 ),
                                 const SizedBox(width: 4),
-                                GestureDetector(
-                                  onTap: () => _adjustPixel(1, 0),
-                                  onLongPressStart: (_) => _startContinuousMove(1, 0),
-                                  onLongPressEnd: (_) => _stopContinuousMove(),
-                                  child: Container(
-                                    width: 40,
-                                    height: 40,
-                                    decoration: BoxDecoration(
-                                      color: theme.colorScheme.primaryContainer,
-                                      borderRadius: BorderRadius.circular(8),
+                                Material(
+                                  color: theme.colorScheme.primaryContainer,
+                                  borderRadius: BorderRadius.circular(8),
+                                  child: InkWell(
+                                    onTap: () => _adjustPixel(1, 0),
+                                    onLongPressStart: (_) => _startContinuousMove(1, 0),
+                                    onLongPressEnd: (_) => _stopContinuousMove(),
+                                    borderRadius: BorderRadius.circular(8),
+                                    child: Container(
+                                      width: 40,
+                                      height: 40,
+                                      alignment: Alignment.center,
+                                      child: const Icon(Icons.arrow_forward, size: 20),
                                     ),
-                                    child: const Icon(Icons.arrow_forward, size: 20),
                                   ),
                                 ),
                               ],
                             ),
                             const SizedBox(height: 4),
-                            GestureDetector(
-                              onTap: () => _adjustPixel(0, 1),
-                              onLongPressStart: (_) => _startContinuousMove(0, 1),
-                              onLongPressEnd: (_) => _stopContinuousMove(),
-                              child: Container(
-                                width: 40,
-                                height: 40,
-                                decoration: BoxDecoration(
-                                  color: theme.colorScheme.primaryContainer,
-                                  borderRadius: BorderRadius.circular(8),
+                            Material(
+                              color: theme.colorScheme.primaryContainer,
+                              borderRadius: BorderRadius.circular(8),
+                              child: InkWell(
+                                onTap: () => _adjustPixel(0, 1),
+                                onLongPressStart: (_) => _startContinuousMove(0, 1),
+                                onLongPressEnd: (_) => _stopContinuousMove(),
+                                borderRadius: BorderRadius.circular(8),
+                                child: Container(
+                                  width: 40,
+                                  height: 40,
+                                  alignment: Alignment.center,
+                                  child: const Icon(Icons.arrow_downward, size: 20),
                                 ),
-                                child: const Icon(Icons.arrow_downward, size: 20),
                               ),
                             ),
                             const SizedBox(height: 8),
